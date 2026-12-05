@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { routing } from "../../i18n/routing";
 
 // "edge" esta deprecado desde Next 16.3 a favor del runtime nodejs por
 // defecto; ImageResponse funciona igual sin declararlo.
@@ -24,6 +27,7 @@ export default async function Image({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "og" });
   const px = 26;
 

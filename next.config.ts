@@ -3,6 +3,28 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
 
+const isDev = process.env.NODE_ENV === "development";
+
+// Content-Security-Policy sin nonces: la web es estatica y un nonce obligaria
+// a renderizar cada pagina en el servidor (y perder la cache de Vercel).
+// 'unsafe-inline' en scripts lo necesitan los <script> inline de Next y el
+// init de GA. Aun asi bloquea scripts de dominios no listados, <object>,
+// <base> inyectado, envio de formularios fuera y que nos metan en iframes.
+// Google Analytics solo se carga tras aceptar cookies (CookieConsent.tsx).
+const cspHeader = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com",
+  "font-src 'self'",
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
@@ -48,6 +70,10 @@ const nextConfig: NextConfig = {
           // explicitamente para que ningun script (propio o de terceros,
           // como Google Analytics) pueda pedirlos.
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          // HSTS propio para añadir includeSubDomains (el de Vercel no lo
+          // lleva). Seguro desde que se quito el CNAME comodin del DNS.
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+          { key: "Content-Security-Policy", value: cspHeader },
         ],
       },
     ];

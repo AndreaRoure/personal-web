@@ -40,6 +40,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  // Misma guarda que en el layout: generateMetadata corre en paralelo y, con
+  // un locale invalido (/.env, /api...), getTranslations provocaba un 500.
+  if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "og" });
 
   return {
