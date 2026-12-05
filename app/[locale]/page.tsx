@@ -1,4 +1,7 @@
-import { getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { routing } from "../../i18n/routing";
 import Revelar from "../Revelar";
 import CopiarEmail from "../CopiarEmail";
 import FotoAnalisis from "../FotoAnalisis";
@@ -12,6 +15,13 @@ export default async function Home({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  // Las rutas con punto o /api se saltan el proxy (ver matcher en proxy.ts)
+  // y llegan aqui con locale = ".env", "package.json"... Sin esta guarda,
+  // next-intl intentaba leer el locale de las cabeceras y la pagina estatica
+  // reventaba con un 500 en vez de dar un 404.
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
   const [tSobreMi, tArchivo, tContacto] = await Promise.all([
     getTranslations({ locale, namespace: "sobreMi" }),
     getTranslations({ locale, namespace: "archivo" }),

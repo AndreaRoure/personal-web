@@ -1,0 +1,4 @@
+Contact: mailto:hola@andrearobles.net
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: es, en, ca
+Canonical: https://www.andrearobles.net/.well-known/security.txt
