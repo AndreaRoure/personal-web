@@ -79,6 +79,10 @@
     "anioYMeses": "{anios} y {meses}"
   },
   "proyectos": {
+    "huronea": {
+      "titulo": "Huronea",
+      "subtexto": "Buscador de subvenciones y ayudas públicas."
+    },
     "comparadorFP": {
       "titulo": "Comparador de Empleabilidad FP",
       "subtexto": "Herramienta para explorar la empleabilidad real de los ciclos de FP con datos públicos."

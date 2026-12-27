@@ -79,6 +79,10 @@
     "anioYMeses": "{anios} and {meses}"
   },
   "proyectos": {
+    "huronea": {
+      "titulo": "Huronea",
+      "subtexto": "A search engine for public grants in Spain."
+    },
     "comparadorFP": {
       "titulo": "FP Employability Comparator",
       "subtexto": "A tool to explore the real employability of vocational training programmes using public data."
