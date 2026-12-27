@@ -12,19 +12,29 @@ export default async function Home({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const [tSobreMi, tArchivo, tContacto] = await Promise.all([
+  const [tSobreMi, tArchivo, tContacto, tProyectos] = await Promise.all([
     getTranslations({ locale, namespace: "sobreMi" }),
     getTranslations({ locale, namespace: "archivo" }),
     getTranslations({ locale, namespace: "contacto" }),
+    getTranslations({ locale, namespace: "proyectos" }),
   ]);
 
   const posts = getPosts(locale);
 
-  // El Comparador de Empleabilidad FP (side project) esta fuera del archivo
-  // por ahora — se retoma mas adelante. La categoria "side" se queda
-  // definida en categorias.ts y en ArchivoTabs; sin items, esa pestaña
-  // muestra el mensaje de "todavia no hay nada aqui" en vez de desaparecer.
+  // Los side projects no tienen entrada propia: la fila enlaza directamente
+  // a la web del proyecto. El Comparador de Empleabilidad FP sigue fuera del
+  // archivo por ahora.
   const archivoItems: ItemArchivo[] = [
+    {
+      categoria: "side" as const,
+      titulo: tProyectos("huronea.titulo"),
+      subtexto: tProyectos("huronea.subtexto"),
+      fecha: "2026-12-27",
+      href: "https://www.huronea.com",
+      externo: true,
+      imagen: "/huronea.jpg",
+      imagenColor: true,
+    },
     ...posts.map((post) => ({
       categoria: (post.categoria as CategoriaId) ?? "articulos",
       titulo: post.title,
@@ -37,7 +47,7 @@ export default async function Home({
       imagenColor: post.imagenColor,
       tags: post.tags,
     })),
-  ];
+  ].sort((a, b) => b.fecha.localeCompare(a.fecha));
 
   return (
     <div>
