@@ -27,12 +27,12 @@ export default async function Home({
   const archivoItems: ItemArchivo[] = [
     {
       categoria: "side" as const,
-      titulo: tProyectos("huronea.titulo"),
-      subtexto: tProyectos("huronea.subtexto"),
+      titulo: tProyectos("redDeAyudas.titulo"),
+      subtexto: tProyectos("redDeAyudas.subtexto"),
       fecha: "2026-12-27",
-      href: "https://www.huronea.com",
+      href: "https://reddeayudas.com",
       externo: true,
-      imagen: "/huronea.jpg",
+      imagen: "/red-de-ayudas.jpg",
       imagenColor: true,
     },
     ...posts.map((post) => ({

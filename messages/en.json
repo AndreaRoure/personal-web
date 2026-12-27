@@ -79,8 +79,8 @@
     "anioYMeses": "{anios} and {meses}"
   },
   "proyectos": {
-    "huronea": {
-      "titulo": "Huronea",
+    "redDeAyudas": {
+      "titulo": "Red de Ayudas",
       "subtexto": "A search engine for public grants in Spain."
     },
     "comparadorFP": {
